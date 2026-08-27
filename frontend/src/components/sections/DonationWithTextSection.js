@@ -17,7 +17,7 @@ export default function DonationWithTextSection({ text, ...props }) {
           </div>
 
           <div className="w-full">
-            <DonationSection {...props} />
+            <DonationSection {...props} defaultDonationType="onetime" />
           </div>
         </div>
       </div>

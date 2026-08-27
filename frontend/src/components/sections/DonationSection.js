@@ -64,11 +64,13 @@ export default function DonationSection(props) {
     label: `${amount}${props.global.currency}`,
   }));
   const typeParam = searchParams.get("type");
+  const defaultDonationType =
+    props.defaultDonationType === "onetime" ? "onetime" : "recurring";
   const orgParam = Number(searchParams.get("org"));
 
   const [donation, setDonation] = useState({
     amount: amountOptions[1].value,
-    type: typeParam === "onetime" ? "onetime" : "recurring",
+    type: typeParam === "onetime" ? "onetime" : defaultDonationType,
     firstName: "",
     lastName: "",
     email: "",
