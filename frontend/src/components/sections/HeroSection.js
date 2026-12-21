@@ -9,7 +9,7 @@ export default function HeroSection({
   mobileImage,
 }) {
   return (
-    <header className="relative h-[46rem] max-h-[70vh] min-h-[30rem] xl:h-[70vh] xl:max-h-[96rem] xl:min-h-[34rem]">
+    <header className="relative h-[42rem] max-h-[65vh] min-h-[28rem] xl:h-[65vh] xl:max-h-[90rem] xl:min-h-[30rem]">
       <Image
         data={image}
         className="absolute inset-0 -z-10 hidden h-full w-full object-cover object-[center_75%] xl:block"
