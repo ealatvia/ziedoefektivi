@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { useReactiveGetCookie, useReactiveHasCookie, useReactiveSetCookie } from 'cookies-next';
 import { facebookConsent } from './FacebookPixel';
+import { googleConsent } from './GoogleTagManager';
 
 export default function CookieBannerInner() {
   const hasCookie = useReactiveHasCookie();
@@ -12,9 +13,11 @@ export default function CookieBannerInner() {
   useEffect(() => {
     if (consent === 'denied') {
       facebookConsent('revoke');
+      googleConsent('denied');
     }
     if (consent === 'granted') {
       facebookConsent('grant');
+      googleConsent('granted');
     }
   }, [consent]);
 

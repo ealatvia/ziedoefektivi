@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import CookieBanner from "@/components/elements/CookieBanner";
 import { CookiesNextProvider } from "cookies-next";
 import { FacebookPixel } from "@/components/elements/FacebookPixel";
+import { GoogleTagManager } from "@/components/elements/GoogleTagManager";
 
 export async function generateMetadata() {
   const global = await getGlobal();
@@ -33,6 +34,7 @@ export default async function RootLayout({ children }) {
           <Navbar global={global} />
           {children}
           <Footer global={global} />
+          <GoogleTagManager gtmId="GTM-5RB27HVL" />
           <CookieBanner facebookPixelId={global.trackersFacebookPixelId} />
         </body>
       </CookiesNextProvider>
