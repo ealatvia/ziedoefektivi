@@ -26,6 +26,7 @@ import {GCEvent} from "next-goatcounter";
 import {initiateStripeCheckout} from "@/utils/stripe";
 import { makeDonationRequest } from "@/utils/strapi";
 import { facebookEvent } from "@/components/elements/FacebookPixel";
+import { googleEvent } from "@/components/elements/GoogleTagManager";
 import { useGetCookie } from "cookies-next";
 
 export default function DonationSection(props) {
@@ -154,6 +155,7 @@ export default function DonationSection(props) {
         value: donation.amount,
         currency: 'EUR',
       });
+      googleEvent('purchase', { value: donation.amount, currency: 'EUR' });
       await initiateStripeCheckout(donationData());
     } catch (error) {
       showModal({
@@ -165,6 +167,7 @@ export default function DonationSection(props) {
   };
 
   const donateWithBank = async () => {
+    googleEvent('purchase', { value: donation.amount, currency: 'EUR' });
     const response = await makeDonationRequest(donationData());
     const data = await response.json();
 

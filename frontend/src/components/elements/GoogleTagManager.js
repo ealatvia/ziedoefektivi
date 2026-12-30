@@ -45,3 +45,11 @@ export const googleConsent = (value) => {
     analytics_storage: value,
   });
 };
+
+export const googleEvent = (name, params = {}) => {
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag('event', name, params);
+};
