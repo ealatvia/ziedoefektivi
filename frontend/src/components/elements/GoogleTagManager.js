@@ -1,34 +1,6 @@
 'use client';
 
-import Script from 'next/script';
-
-export const GoogleTagManager = ({ gtmId }) => {
-  if (!gtmId) return null;
-
-  return (
-    <>
-      <Script id="gtm-init" strategy="beforeInteractive">
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('consent', 'default', {
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            analytics_storage: 'denied',
-          });
-          gtag('js', new Date());
-          dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        `}
-      </Script>
-      <Script
-        id="gtm-script"
-        strategy="beforeInteractive"
-        src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
-      />
-    </>
-  );
-};
+// The Google Tag Manager snippet itself is in the <head> of src/app/layout.js.
 
 /**
  * @param {'granted' | 'denied'} value

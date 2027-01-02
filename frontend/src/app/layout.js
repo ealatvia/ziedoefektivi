@@ -8,7 +8,6 @@ import Footer from "@/components/Footer";
 import CookieBanner from "@/components/elements/CookieBanner";
 import { CookiesNextProvider } from "cookies-next";
 import { FacebookPixel } from "@/components/elements/FacebookPixel";
-import { GoogleTagManager } from "@/components/elements/GoogleTagManager";
 
 export async function generateMetadata() {
   const global = await getGlobal();
@@ -23,6 +22,32 @@ export default async function RootLayout({ children }) {
     <html lang="lv" className="h-full">
       <CookiesNextProvider pollingOptions={{ enabled: true, intervalMs: 1000 }}>
         <head>
+          {/* Google Tag Manager: consent defaults (denied until the cookie banner is accepted) */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+`,
+            }}
+          />
+          {/* Google Tag Manager snippet, as provided by Google */}
+          <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5RB27HVL"></script>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`,
+            }}
+          />
           {global.goatcounterId && (
             <GCScript siteUrl={`https://${global.goatcounterId}.goatcounter.com/count`} />
           )}
@@ -34,7 +59,6 @@ export default async function RootLayout({ children }) {
           <Navbar global={global} />
           {children}
           <Footer global={global} />
-          <GoogleTagManager gtmId="GTM-5RB27HVL" />
           <CookieBanner facebookPixelId={global.trackersFacebookPixelId} />
         </body>
       </CookiesNextProvider>
