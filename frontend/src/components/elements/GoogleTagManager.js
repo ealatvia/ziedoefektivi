@@ -7,7 +7,7 @@ export const GoogleTagManager = ({ gtmId }) => {
 
   return (
     <>
-      <Script id="gtm-init" strategy="afterInteractive">
+      <Script id="gtm-init" strategy="beforeInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
@@ -23,7 +23,7 @@ export const GoogleTagManager = ({ gtmId }) => {
       </Script>
       <Script
         id="gtm-script"
-        strategy="afterInteractive"
+        strategy="beforeInteractive"
         src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
       />
     </>
